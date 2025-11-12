@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>【第2回】目指せ未来のエンジニア　プログラミング講座</title>
+        <style>
+            body {
+                /* TODO: 背景色を #1a1a2e に設定 */
+                /* TODO: フォントファミリーを Arial, sans-serif に設定 */
+                /* TODO: display を flex に設定 */
+                /* TODO: justify-content を center に設定 */
+                /* TODO: align-items を center に設定 */
+                /* TODO: height を 100vh に設定 */
+                /* TODO: margin を 0 に設定 */
+            }
+
+            h1 {
+                /* TODO: 文字色を 白（#fff） に設定 */
+                /* TODO: margin-bottom を 20px に設定 */
+            }
+
+            #container {
+                /* TODO: text-align を center に設定 */
+            }
+
+            #tetris-canvas {
+                /* TODO: 背景色を #0f0f23 に設定 */
+                /* TODO: border を 3px solid #16213e に設定 */
+                /* TODO: border-radius を 10px に設定 */
+                /* TODO: display を block に設定 */
+                /* TODO: margin を 0 auto に設定 */
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <!-- TODO: h1タグを追加。タイトルを設定 -->
+            <!-- TODO: canvas要素を追加
+                - id を "tetris-canvas" に設定
+                - width を 300 に設定
+                - height を 600 に設定
+            -->
+        </div>
+
+        <script>
+            // Canvasとコンテキストの取得
+            // TODO: id が "tetris-canvas" の要素を取得して canvas 変数に代入
+            const canvas = null;
+            // TODO: canvas.getContext('2d') を使って 2D描画コンテキストを取得し ctx 変数に代入
+            const ctx = null;
+
+            // ゲームの設定
+            // TODO: BLOCK_SIZE, ROWS, COLSにそれぞれ 30, 20, 10を代入
+            const BLOCK_SIZE = null; // 1ブロックのサイズ（ピクセル）
+            const ROWS = null; // 縦のブロック数
+            const COLS = null; // 横のブロック数
+
+            // テトリミノの形状（I, O, T, S, Z, J, L）
+            const SHAPES = {
+                I: {
+                    shape: [[1, 1, 1, 1]],
+                    color: "#00f0f0", // シアン
+                },
+                O: {
+                    shape: [
+                        [1, 1],
+                        [1, 1],
+                    ],
+                    color: "#f0f000", // 黄色
+                },
+                T: {
+                    shape: [
+                        [0, 1, 0],
+                        [1, 1, 1],
+                    ],
+                    color: "#a000f0", // 紫
+                },
+                // TODO: 残りの形状（S, Z, J, L）を追加
+                // S: 緑 (#00f000)
+                // Z: 赤 (#f00000)
+                // J: 青 (#0000f0)
+                // L: オレンジ (#f0a000)
+            };
+
+            // グリッド（盤面）の描画
+            function drawGrid() {
+                // TODO: ctx.strokeStyle を '#16213e' に設定（グリッド線の色）
+                // TODO: ctx.lineWidth を 1 に設定
+                //
+                //
+                // 縦線を描く
+                // TODO: for ループで i を 0 から COLS まで繰り返す
+                // for (let i = 0; i <= ???; i++) {
+                // TODO: ctx.beginPath() を呼び出す
+                // TODO: ctx.moveTo(i * BLOCK_SIZE, 0) を呼び出す（線の開始点）
+                // TODO: ctx.lineTo(i * BLOCK_SIZE, canvas.height) を呼び出す（線の終了点）
+                // TODO: ctx.stroke() を呼び出す（線を描画）
+                // }
+                //
+                //
+                // 横線を描く
+                // TODO: for ループで i を 0 から ROWS まで繰り返す
+                // for (let i = 0; i <= ???; i++) {
+                // TODO: ctx.beginPath() を呼び出す
+                // TODO: ctx.moveTo(0, i * BLOCK_SIZE) を呼び出す
+                // TODO: ctx.lineTo(canvas.width, i * BLOCK_SIZE) を呼び出す
+                // TODO: ctx.stroke() を呼び出す
+                // }
+            }
+
+            // 1つのブロックを描く関数
+            function drawBlock(x, y, color) {
+                // TODO: ctx.fillStyle を color に設定
+                // TODO: ctx.fillRect() を使って四角形を描く
+                //
+                // 引数: x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE
+                // TODO: ctx.strokeStyle を '#000' に設定（ブロックの枠線）
+                // TODO: ctx.lineWidth を 2 に設定
+                // TODO: ctx.strokeRect() を使って枠線を描く
+                //
+                // 引数: x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE
+            }
+
+            // テトリミノを描く関数
+            function drawTetromino(shape, x, y, color) {
+                // TODO: shape配列を2重ループで処理
+                // for (let row = 0; row < shape.length; row++) {
+                //     for (let col = 0; col < shape[row].length; col++) {
+                //         // TODO: shape[row][col] が 1 の場合のみ drawBlock を呼び出す
+                //         // drawBlock(x + col, y + row, color);
+                //     }
+                // }
+            }
+
+            // 初期化
+            function init() {
+                // グリッドを描画
+                drawGrid();
+
+                // サンプル: Iブロックを描画（x=3, y=0）
+                // TODO: drawTetromino関数を呼び出して、SHAPES.Iを描画
+
+                // TODO: 他のブロックも試しに描画してみよう
+            }
+
+            // ページ読み込み後に初期化
+            // TODO: init() を呼び出す
+        </script>
+    </body>
+</html>
