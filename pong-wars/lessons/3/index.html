@@ -1,0 +1,241 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pong Wars - Lesson 2</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 20px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                background: linear-gradient(
+                    to bottom,
+                    #172b36 0%,
+                    #d9e8e3 100%
+                );
+            }
+
+            #container {
+                text-align: center;
+            }
+
+            canvas {
+                border-radius: 4px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            }
+
+            #score {
+                font-family: monospace;
+                margin-top: 20px;
+                font-size: 16px;
+                color: #172b36;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <canvas id="pong-canvas" width="600" height="600"></canvas>
+            <div id="score">day 0 | night 0</div>
+        </div>
+
+        <script>
+            // ========================================
+            // Canvasの基本設定
+            // ========================================
+
+            const canvas = document.getElementById("pong-canvas");
+            const ctx = canvas.getContext("2d");
+            const scoreElement = document.getElementById("score");
+
+            // ========================================
+            // 色の定義
+            // ========================================
+
+            const DAY_COLOR = "#D9E8E3";
+            const NIGHT_COLOR = "#172B36";
+
+            // DAY_BALL_COLOR を "#114C5A" に設定
+            const DAY_BALL_COLOR = "#114C5A";
+            const NIGHT_BALL_COLOR = "#C4B28C";
+
+            // ========================================
+            // グリッドの定義
+            // ========================================
+
+            const SQUARE_SIZE = 25;
+            const numSquaresX = canvas.width / SQUARE_SIZE;
+            const numSquaresY = canvas.height / SQUARE_SIZE;
+
+            // ========================================
+            // スコアの設定
+            // ========================================
+
+            let dayScore = 0;
+            let nightScore = 0;
+
+            // ========================================
+            // グリッドデータの作成
+            // ========================================
+
+            const squares = [];
+            for (let i = 0; i < numSquaresX; i++) {
+                squares[i] = [];
+                for (let j = 0; j < numSquaresY; j++) {
+                    squares[i][j] =
+                        i < numSquaresX / 2 ? DAY_COLOR : NIGHT_COLOR;
+                }
+            }
+
+            // ========================================
+            // ボールオブジェクトの作成
+            // ========================================
+
+            const balls = [
+                {
+                    x: canvas.width / 4,
+                    y: canvas.height / 2,
+                    dx: 8,
+                    dy: -8,
+                    reverseColor: DAY_COLOR,
+                    ballColor: DAY_BALL_COLOR,
+                },
+                {
+                    x: (canvas.width / 4) * 3,
+                    y: canvas.height / 2,
+                    dx: -8,
+                    dy: 8,
+                    reverseColor: NIGHT_COLOR,
+                    ballColor: NIGHT_BALL_COLOR,
+                },
+            ];
+
+            // ========================================
+            // ボールを描画する関数
+            // ========================================
+
+            function drawBall(ball) {
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, SQUARE_SIZE / 2, 0, Math.PI * 2);
+                ctx.fillStyle = ball.ballColor;
+                ctx.fill();
+                ctx.closePath();
+            }
+
+            // ========================================
+            // グリッドを描画する関数
+            // ========================================
+
+            function drawSquares() {
+                dayScore = 0;
+                nightScore = 0;
+
+                for (let i = 0; i < numSquaresX; i++) {
+                    for (let j = 0; j < numSquaresY; j++) {
+                        ctx.fillStyle = squares[i][j];
+                        ctx.fillRect(
+                            i * SQUARE_SIZE,
+                            j * SQUARE_SIZE,
+                            SQUARE_SIZE,
+                            SQUARE_SIZE,
+                        );
+
+                        if (squares[i][j] === DAY_COLOR) dayScore++;
+                        if (squares[i][j] === NIGHT_COLOR) nightScore++;
+                    }
+                }
+            }
+
+            // ========================================
+            // マス目との衝突判定
+            // ========================================
+
+            function checkSquareCollision(ball) {
+                // TODO: for文で angle を 0 から Math.PI * 2 まで Math.PI / 4 ずつ増やす
+                // TODO: checkX を ball.x + Math.cos(angle) * (SQUARE_SIZE / 2) で計算
+                // TODO: checkY を ball.y + Math.sin(angle) * (SQUARE_SIZE / 2) で計算
+                // TODO: i を Math.floor(checkX / SQUARE_SIZE) で計算
+                // TODO: j を Math.floor(checkY / SQUARE_SIZE) で計算
+                // TODO: if文で i >= 0 && i < numSquaresX && j >= 0 && j < numSquaresY をチェック
+                // TODO: if文で squares[i][j] !== ball.reverseColor をチェック
+                // TODO: squares[i][j] を ball.reverseColor に設定
+                // TODO: if文で Math.abs(Math.cos(angle)) > Math.abs(Math.sin(angle)) をチェック
+                // TODO: 条件が真なら ball.dx = -ball.dx を実行
+                // TODO: else で ball.dy = -ball.dy を実行
+            }
+
+            // ========================================
+            // 壁との衝突判定
+            // ========================================
+
+            function checkBoundaryCollision(ball) {
+                if (
+                    ball.x + ball.dx > canvas.width - SQUARE_SIZE / 2 ||
+                    ball.x + ball.dx < SQUARE_SIZE / 2
+                ) {
+                    ball.dx = -ball.dx;
+                }
+                if (
+                    ball.y + ball.dy > canvas.height - SQUARE_SIZE / 2 ||
+                    ball.y + ball.dy < SQUARE_SIZE / 2
+                ) {
+                    ball.dy = -ball.dy;
+                }
+            }
+
+            // ========================================
+            // ランダム性と速度制限を追加
+            // ========================================
+
+            function addRandomness(ball) {
+                // TODO: ball.dx に Math.random() * 0.02 - 0.01 を加算
+                // TODO: ball.dy に Math.random() * 0.02 - 0.01 を加算
+                // TODO: ball.dx を Math.min(Math.max(ball.dx, -MAX_SPEED), MAX_SPEED) で制限
+                // TODO: ball.dy を Math.min(Math.max(ball.dy, -MAX_SPEED), MAX_SPEED) で制限
+                // TODO: if文で Math.abs(ball.dx) < MIN_SPEED をチェック
+                // TODO: 条件が真なら ball.dx を ball.dx > 0 ? MIN_SPEED : -MIN_SPEED に設定
+                // TODO: if文で Math.abs(ball.dy) < MIN_SPEED をチェック
+                // TODO: 条件が真なら ball.dy を ball.dy > 0 ? MIN_SPEED : -MIN_SPEED に設定
+            }
+
+            // ========================================
+            // メインの描画関数
+            // ========================================
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawSquares();
+                scoreElement.textContent = `day ${dayScore} | night ${nightScore}`;
+
+                for (const ball of balls) {
+                    drawBall(ball);
+                    checkSquareCollision(ball);
+                    checkBoundaryCollision(ball);
+                    ball.x += ball.dx;
+                    ball.y += ball.dy;
+
+                    addRandomness(ball);
+                }
+            }
+
+            // ========================================
+            // アニメーションの開始
+            // ========================================
+
+            const FRAME_RATE = 100;
+            setInterval(draw, 1000 / FRAME_RATE);
+
+            // 【確認ポイント】
+            // - 2つのボールが表示され、動いているか
+            // - 両方のボールがマス目の色を変えているか
+            // - ボールの動きにランダム性があるか
+            // - スコアが正しく変化しているか
+            // - ボールの速度が極端に遅く/速くならないか
+
+            // 【完成！おめでとうございます！】
+        </script>
+    </body>
+</html>

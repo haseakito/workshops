@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pong Wars - Lesson 1</title>
+        <style>
+            body {
+                /* TODO: margin を 0 に設定 */
+                /* TODO: padding を 20px に設定 */
+                /* TODO: display を flex に設定 */
+                /* TODO: justify-content を center に設定 */
+                /* TODO: align-items を center に設定 */
+                /* TODO: min-height を 100vh に設定 */
+                /* TODO: background を linear-gradient(to bottom, #172b36 0%, #d9e8e3 100%) に設定 */
+            }
+
+            #container {
+                /* TODO: text-align を center に設定 */
+            }
+
+            canvas {
+                /* TODO: border-radius を 4px に設定 */
+                /* TODO: box-shadow を 0 0 20px rgba(0, 0, 0, 0.2) に設定 */
+            }
+
+            #score {
+                /* TODO: font-family を monospace に設定 */
+                /* TODO: margin-top を 20px に設定 */
+                /* TODO: font-size を 16px に設定 */
+                /* TODO: color を #172b36 に設定 */
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <canvas id="pong-canvas" width="600" height="600"></canvas>
+            <div id="score">day 0 | night 0</div>
+        </div>
+
+        <script>
+            // ========================================
+            // Canvasの基本設定
+            // ========================================
+
+            // TODO: canvasとctx（描画コンテキスト）を取得する
+            const canvas = null;
+            const ctx = null;
+            const scoreElement = null;
+
+            // ========================================
+            // 色の定義
+            // ========================================
+
+            // 昼(DAY)と夜(NIGHT)の色を定義する
+            const DAY_COLOR = "#D9E8E3"; // 明るい色（昼）
+            const NIGHT_COLOR = "#172B36"; // 暗い色（夜）
+
+            // ========================================
+            // グリッドの定義
+            // ========================================
+
+            const SQUARE_SIZE = 25; // 1マスのサイズ（ピクセル）
+            const numSquaresX = canvas.width / SQUARE_SIZE; // 横のマス目の数
+            const numSquaresY = canvas.height / SQUARE_SIZE; // 縦のマス目の数
+
+            // ========================================
+            // スコアの設定
+            // ========================================
+
+            let dayScore = 0;
+            let nightScore = 0;
+
+            // ========================================
+            // グリッドデータの作成
+            // ========================================
+
+            const squares = [];
+
+            for (let i = 0; i < numSquaresX; i++) {
+                squares[i] = []; // 各列の配列を作成
+                for (let j = 0; j < numSquaresY; j++) {
+                    // i < numSquaresX / 2 なら昼の色、そうでなければ夜の色
+                    if (i < numSquaresX / 2) {
+                        squares[i][j] = DAY_COLOR;
+                    } else {
+                        squares[i][j] = NIGHT_COLOR;
+                    }
+                }
+            }
+
+            // グリッドを描画する関数
+            function drawSquares() {
+                // スコアをリセット
+                dayScore = 0;
+                nightScore = 0;
+
+                // すべてのマス目を描画
+                for (let i = 0; i < numSquaresX; i++) {
+                    for (let j = 0; j < numSquaresY; j++) {
+                        // マス目の色を設定
+                        ctx.fillStyle = squares[i][j];
+
+                        // 四角形を描画（x座標, y座標, 幅, 高さ）
+                        ctx.fillRect(
+                            i * SQUARE_SIZE, // x座標
+                            j * SQUARE_SIZE, // y座標
+                            SQUARE_SIZE, // 幅
+                            SQUARE_SIZE, // 高さ
+                        );
+
+                        // スコアをカウント
+                        if (squares[i][j] === DAY_COLOR) dayScore++;
+                        if (squares[i][j] === NIGHT_COLOR) nightScore++;
+                    }
+                }
+
+                // スコアを表示
+                scoreElement.textContent = `day ${dayScore} | night ${nightScore}`;
+            }
+
+            // 描画を実行
+            drawSquares();
+
+            // 【確認ポイント】
+            // - Canvasに左半分が明るい色、右半分が暗い色のグリッドが表示されているか
+            // - スコアが正しく表示されているか（day 288 | night 288）
+        </script>
+    </body>
+</html>
