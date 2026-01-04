@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>【第2回】目指せ未来のエンジニア　プログラミング講座</title>
+        <style>
+            body {
+                background-color: #1a1a2e;
+                font-family: Arial, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+            }
+
+            #game-container {
+                text-align: center;
+            }
+
+            h1 {
+                color: #fff;
+                margin-bottom: 20px;
+            }
+
+            #tetris-canvas {
+                background-color: #0f0f23;
+                border: 3px solid #16213e;
+                border-radius: 10px;
+                display: block;
+                margin: 0 auto;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="game-container">
+            <h1>テトリス - 釜石高校</h1>
+            <canvas id="tetris-canvas" width="300" height="600"></canvas>
+        </div>
+
+        <script>
+            // Canvasとコンテキストの取得
+            const canvas = document.getElementById("tetris-canvas");
+            const ctx = canvas.getContext("2d");
+
+            // ゲームの設定
+            const BLOCK_SIZE = 30; // 1ブロックのサイズ（ピクセル）
+            const ROWS = 20; // 縦のブロック数
+            const COLS = 10; // 横のブロック数
+
+            // テトリミノの形状定義（I, O, T, S, Z, J, L）
+            const SHAPES = {
+                I: {
+                    shape: [[1, 1, 1, 1]],
+                    color: "#00f0f0", // シアン
+                },
+                O: {
+                    shape: [
+                        [1, 1],
+                        [1, 1],
+                    ],
+                    color: "#f0f000", // 黄色
+                },
+                T: {
+                    shape: [
+                        [0, 1, 0],
+                        [1, 1, 1],
+                    ],
+                    color: "#a000f0", // 紫
+                },
+                S: {
+                    shape: [
+                        [0, 1, 1],
+                        [1, 1, 0],
+                    ],
+                    color: "#00f000", // 緑
+                },
+                Z: {
+                    shape: [
+                        [1, 1, 0],
+                        [0, 1, 1],
+                    ],
+                    color: "#f00000", // 赤
+                },
+                J: {
+                    shape: [
+                        [1, 0, 0],
+                        [1, 1, 1],
+                    ],
+                    color: "#0000f0", // 青
+                },
+                L: {
+                    shape: [
+                        [0, 0, 1],
+                        [1, 1, 1],
+                    ],
+                    color: "#f0a000", // オレンジ
+                },
+            };
+
+            // グリッド（盤面）の描画
+            function drawGrid() {
+                ctx.strokeStyle = "#16213e";
+                ctx.lineWidth = 1;
+
+                // 縦線を描く
+                for (let i = 0; i <= COLS; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * BLOCK_SIZE, 0);
+                    ctx.lineTo(i * BLOCK_SIZE, canvas.height);
+                    ctx.stroke();
+                }
+
+                // 横線を描く
+                for (let i = 0; i <= ROWS; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, i * BLOCK_SIZE);
+                    ctx.lineTo(canvas.width, i * BLOCK_SIZE);
+                    ctx.stroke();
+                }
+            }
+
+            // 1つのブロックを描く関数
+            function drawBlock(x, y, color) {
+                ctx.fillStyle = color;
+                ctx.fillRect(
+                    x * BLOCK_SIZE,
+                    y * BLOCK_SIZE,
+                    BLOCK_SIZE,
+                    BLOCK_SIZE,
+                );
+
+                ctx.strokeStyle = "#000";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(
+                    x * BLOCK_SIZE,
+                    y * BLOCK_SIZE,
+                    BLOCK_SIZE,
+                    BLOCK_SIZE,
+                );
+            }
+
+            // テトリミノを描く関数
+            function drawTetromino(shape, x, y, color) {
+                for (let row = 0; row < shape.length; row++) {
+                    for (let col = 0; col < shape[row].length; col++) {
+                        if (shape[row][col] === 1) {
+                            drawBlock(x + col, y + row, color);
+                        }
+                    }
+                }
+            }
+
+            // 初期化
+            function init() {
+                // グリッドを描画
+                drawGrid();
+
+                // サンプル: 全てのブロックを表示
+                drawTetromino(SHAPES.I.shape, 1, 1, SHAPES.I.color);
+                drawTetromino(SHAPES.O.shape, 6, 1, SHAPES.O.color);
+                drawTetromino(SHAPES.T.shape, 1, 4, SHAPES.T.color);
+                drawTetromino(SHAPES.S.shape, 6, 4, SHAPES.S.color);
+                drawTetromino(SHAPES.Z.shape, 1, 8, SHAPES.Z.color);
+                drawTetromino(SHAPES.J.shape, 6, 8, SHAPES.J.color);
+                drawTetromino(SHAPES.L.shape, 3, 12, SHAPES.L.color);
+            }
+
+            // ページ読み込み後に初期化
+            init();
+        </script>
+    </body>
+</html>

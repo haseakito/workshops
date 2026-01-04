@@ -3,149 +3,314 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>【第2回】目指せ未来のエンジニア　プログラミング講座</title>
+        <title>【第3回】目指せ未来のエンジニア　プログラミング講座</title>
         <style>
             body {
-                /* TODO: 背景色を #1a1a2e に設定 */
-                /* TODO: フォントファミリーを Arial, sans-serif に設定 */
-                /* TODO: display を flex に設定 */
-                /* TODO: justify-content を center に設定 */
-                /* TODO: align-items を center に設定 */
-                /* TODO: height を 100vh に設定 */
-                /* TODO: margin を 0 に設定 */
+                background-color: #1a1a2e;
+                font-family: Arial, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
             }
 
             h1 {
-                /* TODO: 文字色を 白（#fff） に設定 */
-                /* TODO: margin-bottom を 20px に設定 */
+                color: #fff;
+                margin-bottom: 20px;
             }
 
             #container {
-                /* TODO: text-align を center に設定 */
+                text-align: center;
             }
 
             #tetris-canvas {
-                /* TODO: 背景色を #0f0f23 に設定 */
-                /* TODO: border を 3px solid #16213e に設定 */
-                /* TODO: border-radius を 10px に設定 */
-                /* TODO: display を block に設定 */
-                /* TODO: margin を 0 auto に設定 */
+                background-color: #0f0f23;
+                border: 3px solid #16213e;
+                border-radius: 10px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            #info {
+                color: #fff;
+                margin-top: 20px;
+                font-size: 14px;
             }
         </style>
     </head>
     <body>
         <div id="container">
-            <!-- TODO: h1タグを追加。タイトルを設定 -->
-            <!-- TODO: canvas要素を追加
-                - id を "tetris-canvas" に設定
-                - width を 300 に設定
-                - height を 600 に設定
-            -->
+            <h1>テトリス</h1>
+            <canvas id="tetris-canvas" width="300" height="600"></canvas>
+            <div id="info">矢印キー: 左右移動 | ↓: 下移動 | ↑: 回転</div>
         </div>
 
         <script>
             // Canvasとコンテキストの取得
-            // TODO: id が "tetris-canvas" の要素を取得して canvas 変数に代入
-            const canvas = null;
-            // TODO: canvas.getContext('2d') を使って 2D描画コンテキストを取得し ctx 変数に代入
-            const ctx = null;
+            const canvas = document.getElementById("tetris-canvas");
+            const ctx = canvas.getContext("2d");
 
             // ゲームの設定
-            // TODO: BLOCK_SIZE, ROWS, COLSにそれぞれ 30, 20, 10を代入
-            const BLOCK_SIZE = null; // 1ブロックのサイズ（ピクセル）
-            const ROWS = null; // 縦のブロック数
-            const COLS = null; // 横のブロック数
+            const BLOCK_SIZE = 30;
+            const ROWS = 20;
+            const COLS = 10;
 
-            // テトリミノの形状（I, O, T, S, Z, J, L）
+            // テトリミノの形状
             const SHAPES = {
                 I: {
                     shape: [[1, 1, 1, 1]],
-                    color: "#00f0f0", // シアン
+                    color: "#00f0f0",
                 },
                 O: {
                     shape: [
                         [1, 1],
                         [1, 1],
                     ],
-                    color: "#f0f000", // 黄色
+                    color: "#f0f000",
                 },
                 T: {
                     shape: [
                         [0, 1, 0],
                         [1, 1, 1],
                     ],
-                    color: "#a000f0", // 紫
+                    color: "#a000f0",
                 },
-                // TODO: 残りの形状（S, Z, J, L）を追加
-                // S: 緑 (#00f000)
-                // Z: 赤 (#f00000)
-                // J: 青 (#0000f0)
-                // L: オレンジ (#f0a000)
+                S: {
+                    shape: [
+                        [0, 1, 1],
+                        [1, 1, 0],
+                    ],
+                    color: "#00f000",
+                },
+                Z: {
+                    shape: [
+                        [1, 1, 0],
+                        [0, 1, 1],
+                    ],
+                    color: "#f00000",
+                },
+                J: {
+                    shape: [
+                        [1, 0, 0],
+                        [1, 1, 1],
+                    ],
+                    color: "#0000f0",
+                },
+                L: {
+                    shape: [
+                        [0, 0, 1],
+                        [1, 1, 1],
+                    ],
+                    color: "#f0a000",
+                },
             };
 
-            // グリッド（盤面）の描画
+            // ゲーム盤面（20行 x 10列の2次元配列）
+            // TODO: ROWS x COLS の2次元配列を作成（全て0で初期化）
+            // ヒント: Array.from() を使う
+            const board = null;
+
+            // 現在の落下中のピース
+            let currentPiece = {
+                // TODO: shape, color, x, y プロパティを設定
+                shape: null,
+                color: null,
+                x: null, // 横位置（中央あたり）
+                y: null, // 縦位置（一番上）
+            };
+
+            // グリッド描画
             function drawGrid() {
-                // TODO: ctx.strokeStyle を '#16213e' に設定（グリッド線の色）
-                // TODO: ctx.lineWidth を 1 に設定
-                //
-                //
-                // 縦線を描く
-                // TODO: for ループで i を 0 から COLS まで繰り返す
-                // for (let i = 0; i <= ???; i++) {
-                // TODO: ctx.beginPath() を呼び出す
-                // TODO: ctx.moveTo(i * BLOCK_SIZE, 0) を呼び出す（線の開始点）
-                // TODO: ctx.lineTo(i * BLOCK_SIZE, canvas.height) を呼び出す（線の終了点）
-                // TODO: ctx.stroke() を呼び出す（線を描画）
-                // }
-                //
-                //
-                // 横線を描く
-                // TODO: for ループで i を 0 から ROWS まで繰り返す
-                // for (let i = 0; i <= ???; i++) {
-                // TODO: ctx.beginPath() を呼び出す
-                // TODO: ctx.moveTo(0, i * BLOCK_SIZE) を呼び出す
-                // TODO: ctx.lineTo(canvas.width, i * BLOCK_SIZE) を呼び出す
-                // TODO: ctx.stroke() を呼び出す
-                // }
+                ctx.strokeStyle = "#16213e";
+                ctx.lineWidth = 1;
+
+                for (let i = 0; i <= COLS; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * BLOCK_SIZE, 0);
+                    ctx.lineTo(i * BLOCK_SIZE, canvas.height);
+                    ctx.stroke();
+                }
+
+                for (let i = 0; i <= ROWS; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, i * BLOCK_SIZE);
+                    ctx.lineTo(canvas.width, i * BLOCK_SIZE);
+                    ctx.stroke();
+                }
             }
 
-            // 1つのブロックを描く関数
+            // 1つのブロックを描く
             function drawBlock(x, y, color) {
-                // TODO: ctx.fillStyle を color に設定
-                // TODO: ctx.fillRect() を使って四角形を描く
-                //
-                // 引数: x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE
-                // TODO: ctx.strokeStyle を '#000' に設定（ブロックの枠線）
-                // TODO: ctx.lineWidth を 2 に設定
-                // TODO: ctx.strokeRect() を使って枠線を描く
-                //
-                // 引数: x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE
+                ctx.fillStyle = color;
+                ctx.fillRect(
+                    x * BLOCK_SIZE,
+                    y * BLOCK_SIZE,
+                    BLOCK_SIZE,
+                    BLOCK_SIZE,
+                );
+                ctx.strokeStyle = "#000";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(
+                    x * BLOCK_SIZE,
+                    y * BLOCK_SIZE,
+                    BLOCK_SIZE,
+                    BLOCK_SIZE,
+                );
             }
 
-            // テトリミノを描く関数
-            function drawTetromino(shape, x, y, color) {
-                // TODO: shape配列を2重ループで処理
-                // for (let row = 0; row < shape.length; row++) {
-                //     for (let col = 0; col < shape[row].length; col++) {
-                //         // TODO: shape[row][col] が 1 の場合のみ drawBlock を呼び出す
-                //         // drawBlock(x + col, y + row, color);
+            // 盤面を描画
+            function drawBoard() {
+                // TODO: board配列を2重ループで処理
+                // for (let row = 0; row < ROWS; row++) {
+                //     for (let col = 0; col < COLS; col++) {
+                //         // TODO: board[row][col] が 0 でない場合、その色でブロックを描画
+                //         // if (board[row][col]) {
+                //         //     drawBlock(col, row, board[row][col]);
+                //         // }
                 //     }
+                // }
+            }
+
+            // テトリミノを描画
+            function drawTetromino(piece) {
+                // TODO: piece.shape を2重ループで処理
+                // for (let row = 0; row < piece.shape.length; row++) {
+                //     for (let col = 0; col < piece.shape[row].length; col++) {
+                //         // TODO: piece.shape[row][col] が 1 の場合のみ描画
+                //         // if (piece.shape[row][col]) {
+                //         //     drawBlock(piece.x + col, piece.y + row, piece.color);
+                //         // }
+                //     }
+                // }
+            }
+
+            // ランダムなピースを生成
+            function getRandomPiece() {
+                // TODO: SHAPES オブジェクトからランダムに1つ選ぶ
+                // const shapeNames = Object.keys(SHAPES);
+                // const randomName = shapeNames[Math.floor(Math.random() * shapeNames.length)];
+                // const randomShape = SHAPES[randomName];
+                //
+                // return {
+                //     shape: randomShape.shape,
+                //     color: randomShape.color,
+                //     x: Math.floor(COLS / 2) - 1,
+                //     y: 0
+                // };
+            }
+
+            // 衝突判定
+            function isCollision(piece, offsetX = 0, offsetY = 0) {
+                // TODO: piece.shape を2重ループで処理
+                // for (let row = 0; row < piece.shape.length; row++) {
+                //     for (let col = 0; col < piece.shape[row].length; col++) {
+                //         if (piece.shape[row][col]) {
+                //             const newX = piece.x + col + offsetX;
+                //             const newY = piece.y + row + offsetY;
+                //
+                //             // TODO: 以下の条件をチェック
+                //             // 1. 左右の壁に当たるか: newX < 0 || newX >= COLS
+                //             // 2. 床に当たるか: newY >= ROWS
+                //             // 3. すでに置かれたブロックに当たるか: board[newY][newX]
+                //             // いずれかが true なら return true
+                //         }
+                //     }
+                // }
+                // return false;
+            }
+
+            // ピースを移動
+            function movePiece(offsetX, offsetY) {
+                // TODO: 衝突判定を行い、衝突しない場合のみ移動
+                // if (!isCollision(currentPiece, offsetX, offsetY)) {
+                //     currentPiece.x += offsetX;
+                //     currentPiece.y += offsetY;
+                // }
+            }
+
+            // ピースを回転
+            function rotatePiece() {
+                // TODO: 回転後の形状を作成（90度時計回り）
+                // const rotated = currentPiece.shape[0].map((_, i) =>
+                //     currentPiece.shape.map(row => row[i]).reverse()
+                // );
+                //
+                // TODO: 元の形状を保存
+                // const previousShape = currentPiece.shape;
+                // currentPiece.shape = rotated;
+                //
+                // TODO: 回転後に衝突する場合は元に戻す
+                // if (isCollision(currentPiece, 0, 0)) {
+                //     currentPiece.shape = previousShape;
+                // }
+            }
+
+            // ピースを盤面に固定
+            function lockPiece() {
+                // TODO: currentPiece を board に追加
+                // for (let row = 0; row < currentPiece.shape.length; row++) {
+                //     for (let col = 0; col < currentPiece.shape[row].length; col++) {
+                //         if (currentPiece.shape[row][col]) {
+                //             board[currentPiece.y + row][currentPiece.x + col] = currentPiece.color;
+                //         }
+                //     }
+                // }
+                //
+                // TODO: 新しいピースを生成
+                // currentPiece = getRandomPiece();
+            }
+
+            // キーボード入力処理
+            document.addEventListener("keydown", (event) => {
+                // TODO: キーに応じて処理を分岐
+                // if (event.key === "ArrowLeft") {
+                //     // TODO: 左に移動
+                // } else if (event.key === "ArrowRight") {
+                //     // TODO: 右に移動
+                // } else if (event.key === "ArrowDown") {
+                //     // TODO: 下に移動
+                // } else if (event.key === "ArrowUp") {
+                //     // TODO: 回転
+                // }
+            });
+
+            // ゲームループ
+            function gameLoop() {
+                // TODO: 画面をクリア
+                // ctx.clearRect(0, 0, canvas.width, canvas.height);
+                //
+                // TODO: グリッド、盤面、現在のピースを描画
+                // drawGrid();
+                // drawBoard();
+                // drawTetromino(currentPiece);
+            }
+
+            // 自動落下処理
+            function autoFall() {
+                // TODO: 下に移動できるかチェック
+                // if (!isCollision(currentPiece, 0, 1)) {
+                //     currentPiece.y++;
+                // } else {
+                //     // TODO: 移動できない場合は固定
+                //     lockPiece();
                 // }
             }
 
             // 初期化
             function init() {
-                // グリッドを描画
-                drawGrid();
-
-                // サンプル: Iブロックを描画（x=3, y=0）
-                // TODO: drawTetromino関数を呼び出して、SHAPES.Iを描画
-
-                // TODO: 他のブロックも試しに描画してみよう
+                // TODO: 最初のピースを生成
+                // currentPiece = getRandomPiece();
+                //
+                // TODO: ゲームループを開始（60FPS）
+                // setInterval(gameLoop, 1000 / 60);
+                //
+                // TODO: 自動落下を開始（1秒ごと）
+                // setInterval(autoFall, 1000);
             }
 
             // ページ読み込み後に初期化
-            // TODO: init() を呼び出す
+            init();
         </script>
     </body>
 </html>
